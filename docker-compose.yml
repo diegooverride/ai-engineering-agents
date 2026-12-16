@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      LOG_LEVEL: info
+      LLM_PROVIDER: stub
+      LLM_MODEL: stub-deterministic-v1
+      COST_PER_1K_INPUT_TOKENS: '0.001'
+      COST_PER_1K_OUTPUT_TOKENS: '0.002'
+    ports:
+      - '3000:3000'
